@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Learning Dashboard</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.10"></script>
+    <script src="https://unpkg.com/hyperscript.org@0.9.91"></script>
+</head>
+<body class="bg-gray-50 p-8 font-sans" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+
+    
+    <div id="news-list" class="space-y-4">
+            
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Panou Control: Active Learning</h1>
+            <p class="text-gray-600 mb-8">Articole cu probabilitate sub pragul de încredere (τ < 0.65).</p>
+            <div style="background-color: #f3f4f6; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <h3 style="margin: 0; color: #374151;">
+                    Articole rămase în Backlog: 
+                    <strong id="pending-counter" style="color: #e11d48; font-size: 1.5em;">
+                        {{ initial_pending_count }}
+                    </strong>
+                </h3>
+            </div>
+            <div id="news-list" class="space-y-4"
+                 hx-get="{% url 'partial_news_list' %}" 
+                 hx-trigger="every 5s" 
+                 hx-swap="beforeend"
+                 hx-include="[name='active_ids']"
+                 >
+                 
+                 {% include '_news_list.html' %}
+                 
+                 <div class="text-center py-12 bg-white border border-gray-200 rounded" _="on load if first .news-card then add .hidden to me">
+                    <p class="text-green-600 font-medium">Sistemul este la zi!</p>
+                    <p class="text-sm text-gray-500">Nu există știri incerte care să necesite evaluare.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# --- Framework Web & Baze de date ---
+Django==6.0.5
+
+# --- Machine Learning & NLP ---
+# Forțăm descărcarea versiunii CPU pentru a economisi spațiu și a optimiza rularea
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.12.0+cpu
+transformers==5.9.0
+scikit-learn==1.8.0
+
+# --- Manipulare Date & Ingestie RSS ---
+pandas==3.0.3
+feedparser==6.0.12
+
+# BD
+psycopg2-binary==2.9.12
+datasets==4.8.5
